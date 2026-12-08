@@ -40,7 +40,7 @@ RUN CGO_ENABLED=0 GOARCH=$TARGETARCH go build -o /out/identity-api ./cmd/identit
 FROM builder AS test
 RUN apk add --no-cache ffmpeg
 
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 # ffmpeg is here for the worker, which is the only process that shells out to
 # it now — none of the HTTP services nor the notifier needs it. It stays in
 # the one shared image because they all ship together.
